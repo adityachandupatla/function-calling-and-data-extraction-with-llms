@@ -1,0 +1,13 @@
+
+Function Calling Internals
+
+	Developer provides bespoke tools which can perform their domain-specific tasks to the LLM.
+
+	The tools, i.e., functions must be documented extensively so that the LLM knows the tool's capabilities and the arguments it takes, including return values.
+
+	While generating response, the LLM might choose to use one of the available tools. The way it does is that it generates a text saying that it wants to call a function, i.e., one of our tool with some set of parameters.
+
+	We (i.e. the LLM library you are using) must add the surrounding skeleton code which will parse the LLM's response and calls the function/tool. The return value is provided back to the LLM as a subsequent prompt, completely unaware to the end-user who initially prompted the LLM.
+
+	This way the LLM can reason by interacting with multiple tools.
+
